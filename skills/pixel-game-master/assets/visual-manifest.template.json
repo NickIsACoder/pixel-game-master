@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "assets": [
+    {"id":"hero.down.idle.01","path":"characters/hero/down/idle/01.png","kind":"character","size":[64,64],"stage":"draft","source":"record real generator or artist and reference","license":"unknown","transparent":true,"paletteStrict":true,"allowPartialAlpha":false},
+    {"id":"ui.panel","path":"ui/panel.png","kind":"ui","size":[48,48],"stage":"draft","source":"record real source","license":"unknown","transparent":true,"paletteStrict":true,"allowPartialAlpha":false}
+  ]
+}

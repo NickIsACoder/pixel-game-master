@@ -1,0 +1,102 @@
+{
+  "profile": {
+    "tile_size": [
+      32,
+      32
+    ],
+    "character_frame": [
+      64,
+      64
+    ],
+    "directions": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ],
+    "palette": [
+      "#38506a",
+      "#ac825a",
+      "#e1b68c",
+      "#638e68",
+      "#f0dcab"
+    ],
+    "max_texture_px": 2048,
+    "max_file_bytes": 16777216
+  },
+  "assets": [
+    {
+      "id": "hero_walk",
+      "kind": "character",
+      "file": "hero_walk.png",
+      "size": [
+        512,
+        256
+      ],
+      "source": "PGM procedural synthetic QA fixture; not production art",
+      "license": "synthetic fixture for testing only",
+      "review": "approved",
+      "grid": {
+        "cell": [
+          64,
+          64
+        ],
+        "cols": 8,
+        "rows": 4,
+        "margin": 0,
+        "spacing": 0
+      },
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "action": "walk",
+      "fps": 10,
+      "pivot": [
+        32,
+        56
+      ],
+      "loop": true
+    },
+    {
+      "id": "grass",
+      "file": "grass.png",
+      "kind": "tileset",
+      "size": [
+        32,
+        32
+      ],
+      "grid": {
+        "cell": [
+          32,
+          32
+        ],
+        "cols": 1,
+        "rows": 1
+      },
+      "source": "synthetic QA fixture",
+      "license": "test only",
+      "review": "approved"
+    },
+    {
+      "id": "panel_main",
+      "file": "panel_main.png",
+      "kind": "ui",
+      "size": [
+        48,
+        48
+      ],
+      "insets": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "source": "synthetic QA fixture",
+      "license": "test only",
+      "review": "approved"
+    }
+  ]
+}

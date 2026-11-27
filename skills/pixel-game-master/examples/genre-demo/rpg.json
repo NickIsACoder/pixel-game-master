@@ -1,0 +1,33 @@
+{
+  "combat": [
+    {
+      "damage": 16,
+      "taken": 3,
+      "result": "continue"
+    },
+    {
+      "damage": 16,
+      "taken": 0,
+      "result": "win"
+    }
+  ],
+  "state": {
+    "hp": 42,
+    "maxHp": 45,
+    "mp": 6,
+    "xp": 5,
+    "level": 2,
+    "gold": 32,
+    "potions": 2,
+    "weapon": {
+      "id": "sword",
+      "power": 9,
+      "cost": 10
+    },
+    "foe": null,
+    "loot": {
+      "gel": 1
+    },
+    "rng": 378494188
+  }
+}

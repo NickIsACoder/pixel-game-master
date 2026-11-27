@@ -1,0 +1,454 @@
+{
+  "schema": 1,
+  "seed": 42,
+  "days": 30,
+  "runs": 100,
+  "actionsPerDay": 12,
+  "currency": "coin",
+  "target": 500,
+  "policies": [
+    {
+      "name": "sales-focused",
+      "attempts": 36000,
+      "blocked": 5508,
+      "blocked_ratio": 0.153,
+      "zero_balance_final": 0,
+      "target_reached": 100,
+      "target_reached_ratio": 1,
+      "target_day_median": 19,
+      "final": {
+        "p10": 671,
+        "median": 781,
+        "p90": 887
+      },
+      "daily": [
+        {
+          "day": 1,
+          "p10": 98,
+          "median": 116,
+          "p90": 140
+        },
+        {
+          "day": 2,
+          "p10": 117,
+          "median": 150,
+          "p90": 169
+        },
+        {
+          "day": 3,
+          "p10": 129,
+          "median": 169,
+          "p90": 191
+        },
+        {
+          "day": 4,
+          "p10": 145,
+          "median": 187,
+          "p90": 215
+        },
+        {
+          "day": 5,
+          "p10": 165,
+          "median": 205,
+          "p90": 241
+        },
+        {
+          "day": 6,
+          "p10": 171,
+          "median": 233,
+          "p90": 263
+        },
+        {
+          "day": 7,
+          "p10": 187,
+          "median": 247,
+          "p90": 295
+        },
+        {
+          "day": 8,
+          "p10": 213,
+          "median": 271,
+          "p90": 317
+        },
+        {
+          "day": 9,
+          "p10": 221,
+          "median": 291,
+          "p90": 343
+        },
+        {
+          "day": 10,
+          "p10": 249,
+          "median": 311,
+          "p90": 369
+        },
+        {
+          "day": 11,
+          "p10": 273,
+          "median": 335,
+          "p90": 395
+        },
+        {
+          "day": 12,
+          "p10": 281,
+          "median": 353,
+          "p90": 419
+        },
+        {
+          "day": 13,
+          "p10": 301,
+          "median": 379,
+          "p90": 441
+        },
+        {
+          "day": 14,
+          "p10": 319,
+          "median": 401,
+          "p90": 461
+        },
+        {
+          "day": 15,
+          "p10": 325,
+          "median": 425,
+          "p90": 487
+        },
+        {
+          "day": 16,
+          "p10": 353,
+          "median": 451,
+          "p90": 517
+        },
+        {
+          "day": 17,
+          "p10": 389,
+          "median": 471,
+          "p90": 535
+        },
+        {
+          "day": 18,
+          "p10": 403,
+          "median": 487,
+          "p90": 551
+        },
+        {
+          "day": 19,
+          "p10": 433,
+          "median": 515,
+          "p90": 585
+        },
+        {
+          "day": 20,
+          "p10": 431,
+          "median": 543,
+          "p90": 607
+        },
+        {
+          "day": 21,
+          "p10": 457,
+          "median": 567,
+          "p90": 635
+        },
+        {
+          "day": 22,
+          "p10": 479,
+          "median": 593,
+          "p90": 663
+        },
+        {
+          "day": 23,
+          "p10": 511,
+          "median": 619,
+          "p90": 683
+        },
+        {
+          "day": 24,
+          "p10": 531,
+          "median": 639,
+          "p90": 715
+        },
+        {
+          "day": 25,
+          "p10": 567,
+          "median": 657,
+          "p90": 737
+        },
+        {
+          "day": 26,
+          "p10": 589,
+          "median": 689,
+          "p90": 759
+        },
+        {
+          "day": 27,
+          "p10": 619,
+          "median": 713,
+          "p90": 791
+        },
+        {
+          "day": 28,
+          "p10": 639,
+          "median": 737,
+          "p90": 819
+        },
+        {
+          "day": 29,
+          "p10": 659,
+          "median": 763,
+          "p90": 855
+        },
+        {
+          "day": 30,
+          "p10": 671,
+          "median": 781,
+          "p90": 887
+        }
+      ],
+      "actions": {
+        "craft:brew": {
+          "attempted": 14549,
+          "blocked": 557
+        },
+        "craft:sell": {
+          "attempted": 14281,
+          "blocked": 1458
+        },
+        "craft:restock": {
+          "attempted": 3577,
+          "blocked": 0
+        },
+        "claim:first_sales": {
+          "attempted": 3593,
+          "blocked": 3493
+        }
+      }
+    },
+    {
+      "name": "upgrade-focused",
+      "attempts": 36000,
+      "blocked": 13072,
+      "blocked_ratio": 0.3631111111111111,
+      "zero_balance_final": 0,
+      "target_reached": 0,
+      "target_reached_ratio": 0,
+      "target_day_median": null,
+      "final": {
+        "p10": 25,
+        "median": 91,
+        "p90": 191
+      },
+      "daily": [
+        {
+          "day": 1,
+          "p10": 38,
+          "median": 58,
+          "p90": 86
+        },
+        {
+          "day": 2,
+          "p10": 12,
+          "median": 54,
+          "p90": 87
+        },
+        {
+          "day": 3,
+          "p10": 6,
+          "median": 35,
+          "p90": 81
+        },
+        {
+          "day": 4,
+          "p10": 7,
+          "median": 30,
+          "p90": 69
+        },
+        {
+          "day": 5,
+          "p10": 7,
+          "median": 35,
+          "p90": 65
+        },
+        {
+          "day": 6,
+          "p10": 9,
+          "median": 37,
+          "p90": 69
+        },
+        {
+          "day": 7,
+          "p10": 9,
+          "median": 35,
+          "p90": 75
+        },
+        {
+          "day": 8,
+          "p10": 9,
+          "median": 37,
+          "p90": 75
+        },
+        {
+          "day": 9,
+          "p10": 7,
+          "median": 37,
+          "p90": 87
+        },
+        {
+          "day": 10,
+          "p10": 7,
+          "median": 45,
+          "p90": 95
+        },
+        {
+          "day": 11,
+          "p10": 9,
+          "median": 41,
+          "p90": 95
+        },
+        {
+          "day": 12,
+          "p10": 11,
+          "median": 49,
+          "p90": 105
+        },
+        {
+          "day": 13,
+          "p10": 9,
+          "median": 47,
+          "p90": 103
+        },
+        {
+          "day": 14,
+          "p10": 11,
+          "median": 45,
+          "p90": 105
+        },
+        {
+          "day": 15,
+          "p10": 13,
+          "median": 51,
+          "p90": 109
+        },
+        {
+          "day": 16,
+          "p10": 15,
+          "median": 59,
+          "p90": 107
+        },
+        {
+          "day": 17,
+          "p10": 17,
+          "median": 59,
+          "p90": 119
+        },
+        {
+          "day": 18,
+          "p10": 19,
+          "median": 65,
+          "p90": 115
+        },
+        {
+          "day": 19,
+          "p10": 15,
+          "median": 63,
+          "p90": 131
+        },
+        {
+          "day": 20,
+          "p10": 11,
+          "median": 65,
+          "p90": 145
+        },
+        {
+          "day": 21,
+          "p10": 15,
+          "median": 65,
+          "p90": 157
+        },
+        {
+          "day": 22,
+          "p10": 23,
+          "median": 71,
+          "p90": 147
+        },
+        {
+          "day": 23,
+          "p10": 17,
+          "median": 65,
+          "p90": 153
+        },
+        {
+          "day": 24,
+          "p10": 17,
+          "median": 75,
+          "p90": 155
+        },
+        {
+          "day": 25,
+          "p10": 15,
+          "median": 75,
+          "p90": 165
+        },
+        {
+          "day": 26,
+          "p10": 15,
+          "median": 79,
+          "p90": 161
+        },
+        {
+          "day": 27,
+          "p10": 13,
+          "median": 83,
+          "p90": 165
+        },
+        {
+          "day": 28,
+          "p10": 19,
+          "median": 81,
+          "p90": 173
+        },
+        {
+          "day": 29,
+          "p10": 17,
+          "median": 91,
+          "p90": 179
+        },
+        {
+          "day": 30,
+          "p10": 25,
+          "median": 91,
+          "p90": 191
+        }
+      ],
+      "actions": {
+        "craft:sell": {
+          "attempted": 9027,
+          "blocked": 1017
+        },
+        "craft:brew": {
+          "attempted": 9045,
+          "blocked": 1
+        },
+        "craft:restock": {
+          "attempted": 5945,
+          "blocked": 466
+        },
+        "claim:first_sales": {
+          "attempted": 3026,
+          "blocked": 2926
+        },
+        "claim:first_upgrade": {
+          "attempted": 2977,
+          "blocked": 2877
+        },
+        "upgrade:shop": {
+          "attempted": 5980,
+          "blocked": 5785
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "weighted random policies, not human behaviour or optimal play",
+    "no graphics, device performance, real-time or multiplayer simulation",
+    "blocked actions may be expected, not necessarily bugs"
+  ]
+}

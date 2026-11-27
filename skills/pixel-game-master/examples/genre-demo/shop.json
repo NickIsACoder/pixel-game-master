@@ -1,0 +1,164 @@
+{
+  "days": [
+    {
+      "cash": 868,
+      "stock": {
+        "leaf": 80,
+        "milk": 86
+      },
+      "unlocked": [
+        "tea",
+        "milk"
+      ],
+      "staff": 1,
+      "branches": 3,
+      "franchises": 1,
+      "day": 2,
+      "sold": 10,
+      "orders": [],
+      "serial": 10,
+      "opened": false,
+      "rng": 3820240078
+    },
+    {
+      "cash": 1034,
+      "stock": {
+        "leaf": 70,
+        "milk": 80
+      },
+      "unlocked": [
+        "tea",
+        "milk"
+      ],
+      "staff": 1,
+      "branches": 3,
+      "franchises": 1,
+      "day": 3,
+      "sold": 20,
+      "orders": [],
+      "serial": 20,
+      "opened": false,
+      "rng": 3086441138
+    },
+    {
+      "cash": 1166,
+      "stock": {
+        "leaf": 60,
+        "milk": 77
+      },
+      "unlocked": [
+        "tea",
+        "milk"
+      ],
+      "staff": 1,
+      "branches": 3,
+      "franchises": 1,
+      "day": 4,
+      "sold": 30,
+      "orders": [],
+      "serial": 30,
+      "opened": false,
+      "rng": 2501058006
+    },
+    {
+      "cash": 1306,
+      "stock": {
+        "leaf": 50,
+        "milk": 72
+      },
+      "unlocked": [
+        "tea",
+        "milk"
+      ],
+      "staff": 1,
+      "branches": 3,
+      "franchises": 1,
+      "day": 5,
+      "sold": 40,
+      "orders": [],
+      "serial": 40,
+      "opened": false,
+      "rng": 2981923386
+    },
+    {
+      "cash": 1479,
+      "stock": {
+        "leaf": 40,
+        "milk": 65
+      },
+      "unlocked": [
+        "tea",
+        "milk"
+      ],
+      "staff": 1,
+      "branches": 3,
+      "franchises": 1,
+      "day": 6,
+      "sold": 50,
+      "orders": [],
+      "serial": 50,
+      "opened": false,
+      "rng": 1660412894
+    },
+    {
+      "cash": 1616,
+      "stock": {
+        "leaf": 30,
+        "milk": 62
+      },
+      "unlocked": [
+        "tea",
+        "milk"
+      ],
+      "staff": 1,
+      "branches": 3,
+      "franchises": 1,
+      "day": 7,
+      "sold": 60,
+      "orders": [],
+      "serial": 60,
+      "opened": false,
+      "rng": 1631366850
+    },
+    {
+      "cash": 1789,
+      "stock": {
+        "leaf": 20,
+        "milk": 55
+      },
+      "unlocked": [
+        "tea",
+        "milk"
+      ],
+      "staff": 1,
+      "branches": 3,
+      "franchises": 1,
+      "day": 8,
+      "sold": 70,
+      "orders": [],
+      "serial": 70,
+      "opened": false,
+      "rng": 1457106662
+    }
+  ],
+  "final": {
+    "cash": 1789,
+    "stock": {
+      "leaf": 20,
+      "milk": 55
+    },
+    "unlocked": [
+      "tea",
+      "milk"
+    ],
+    "staff": 1,
+    "branches": 3,
+    "franchises": 1,
+    "day": 8,
+    "sold": 70,
+    "orders": [],
+    "serial": 70,
+    "opened": false,
+    "rng": 1457106662
+  }
+}

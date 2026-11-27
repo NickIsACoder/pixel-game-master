@@ -1,0 +1,75 @@
+{
+  "cocosSpriteType": "SLICED",
+  "coordinateOrigin": "top-left",
+  "insets": {
+    "bottom": 6,
+    "left": 6,
+    "right": 6,
+    "top": 6
+  },
+  "note": "generic metadata; configure SpriteFrame insets in actual editor",
+  "parts": {
+    "bottom-center": [
+      6,
+      26,
+      26,
+      32
+    ],
+    "bottom-left": [
+      0,
+      26,
+      6,
+      32
+    ],
+    "bottom-right": [
+      26,
+      26,
+      32,
+      32
+    ],
+    "middle-center": [
+      6,
+      6,
+      26,
+      26
+    ],
+    "middle-left": [
+      0,
+      6,
+      6,
+      26
+    ],
+    "middle-right": [
+      26,
+      6,
+      32,
+      26
+    ],
+    "top-center": [
+      6,
+      0,
+      26,
+      6
+    ],
+    "top-left": [
+      0,
+      0,
+      6,
+      6
+    ],
+    "top-right": [
+      26,
+      0,
+      32,
+      6
+    ]
+  },
+  "previewSize": [
+    120,
+    72
+  ],
+  "sourceSize": [
+    32,
+    32
+  ]
+}

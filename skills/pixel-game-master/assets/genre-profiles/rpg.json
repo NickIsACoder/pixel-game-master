@@ -1,0 +1,23 @@
+{
+  "kind": "rpg",
+  "seed": 2,
+  "enemies": [
+    {
+      "id": "slime",
+      "hp": 10,
+      "attack": 2,
+      "defense": 0,
+      "xp": 5,
+      "gold": 4,
+      "drop": "gel"
+    }
+  ],
+  "weapons": [
+    {
+      "id": "sword",
+      "power": 8,
+      "cost": 10
+    }
+  ],
+  "revision": "demo-1"
+}

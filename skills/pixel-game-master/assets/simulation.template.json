@@ -1,0 +1,129 @@
+{
+  "config": {
+    "initial": {
+      "coin": 100,
+      "tea": 8
+    },
+    "recipes": {
+      "brew": {
+        "cost": {
+          "tea": 1
+        },
+        "reward": {
+          "drink": 1
+        }
+      },
+      "sell": {
+        "cost": {
+          "drink": 1
+        },
+        "reward": {
+          "coin": 8
+        }
+      },
+      "restock": {
+        "cost": {
+          "coin": 10
+        },
+        "reward": {
+          "tea": 5
+        }
+      }
+    },
+    "buildings": {
+      "shop": [
+        {
+          "coin": 40
+        },
+        {
+          "coin": 80
+        }
+      ]
+    },
+    "quests": {
+      "first_sales": {
+        "event": "craft",
+        "id": "sell",
+        "target": 3,
+        "reward": {
+          "coin": 15
+        }
+      },
+      "first_upgrade": {
+        "event": "upgrade",
+        "target": 1,
+        "reward": {
+          "coin": 10
+        }
+      }
+    }
+  },
+  "seed": 42,
+  "days": 30,
+  "runs": 100,
+  "actionsPerDay": 12,
+  "currency": "coin",
+  "target": 500,
+  "policies": [
+    {
+      "name": "sales-focused",
+      "actions": [
+        {
+          "type": "craft",
+          "id": "brew",
+          "weight": 4
+        },
+        {
+          "type": "craft",
+          "id": "sell",
+          "weight": 4
+        },
+        {
+          "type": "craft",
+          "id": "restock",
+          "weight": 1
+        },
+        {
+          "type": "claim",
+          "id": "first_sales",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "name": "upgrade-focused",
+      "actions": [
+        {
+          "type": "craft",
+          "id": "brew",
+          "weight": 3
+        },
+        {
+          "type": "craft",
+          "id": "sell",
+          "weight": 3
+        },
+        {
+          "type": "craft",
+          "id": "restock",
+          "weight": 2
+        },
+        {
+          "type": "upgrade",
+          "id": "shop",
+          "weight": 2
+        },
+        {
+          "type": "claim",
+          "id": "first_sales",
+          "weight": 1
+        },
+        {
+          "type": "claim",
+          "id": "first_upgrade",
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}

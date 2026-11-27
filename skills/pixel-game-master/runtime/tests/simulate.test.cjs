@@ -1,0 +1,5 @@
+const {test}=require('node:test'),assert=require('node:assert/strict');const {simulate}=require('../simulate.cjs');const {demoConfig}=require('../dist/core');
+const spec={config:demoConfig,seed:9,days:3,runs:5,actionsPerDay:6,target:101,policies:[{name:'sales',actions:[{type:'craft',id:'brew',weight:1},{type:'craft',id:'sell',weight:1}]}]};
+test('seeded simulation repeatable and reports attempts and quantiles',()=>{const a=simulate(spec);assert.deepEqual(a,simulate(spec));const p=a.policies[0];assert.equal(p.attempts,90);assert.equal(p.daily.length,3);assert.ok(p.final.p10<=p.final.median&&p.final.median<=p.final.p90);assert.ok(p.target_reached>0);});
+test('blocked actions stay atomic',()=>{const p=simulate({...spec,policies:[{name:'sell only',actions:[{type:'craft',id:'sell',weight:1}]}]}).policies[0];assert.equal(p.blocked_ratio,1);assert.equal(p.final.median,100);assert.equal(p.target_reached,0);});
+test('unknown action and excessive simulation rejected',()=>{assert.throws(()=>simulate({...spec,runs:1001}));assert.throws(()=>simulate({...spec,policies:[{name:'x',actions:[{type:'craft',id:'missing',weight:1}]}]}));});

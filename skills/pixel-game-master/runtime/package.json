@@ -1,0 +1,13 @@
+{
+  "name": "pixel-game-master-runtime",
+  "version": "8.0.0",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node demo/build.cjs && node --test tests/*.test.cjs",
+    "demo": "npm run build && node demo/build.cjs"
+  },
+  "devDependencies": {
+    "typescript": "5.8.3"
+  }
+}

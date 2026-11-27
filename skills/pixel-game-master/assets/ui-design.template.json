@@ -1,0 +1,9 @@
+{
+  "designResolution":[720,1280], "nativeScale":3,
+  "spacingNativePx":[2,4,8,12,16], "panelInsetsNativePx":[6,6,6,6],
+  "colors":{"panel":"#253b32","border":"#b4a276","accent":"#d7bb77","text":"#f4ead0","danger":"#a95a53"},
+  "states":["normal","pressed","disabled","selected"],
+  "text":{"bakedIntoSprites":false,"localize":true},
+  "layout":{"safeArea":true,"minimumTouchTargetLogicalPx":44,"testAspectRatios":["9:16","9:19.5","3:4"]},
+  "sampling":"nearest", "note":"Example tokens only; adapt native scale, palette, logical touch sizing and font coverage to actual game."
+}

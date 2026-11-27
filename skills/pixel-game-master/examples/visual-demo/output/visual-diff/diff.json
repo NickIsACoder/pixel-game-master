@@ -1,0 +1,16 @@
+{
+  "changed_pixels": 56,
+  "changed_ratio": 0.0546875,
+  "comparison_order": [
+    "before",
+    "after",
+    "diff"
+  ],
+  "max_ratio": 0.1,
+  "passed": true,
+  "size": [
+    32,
+    32
+  ],
+  "threshold": 0
+}

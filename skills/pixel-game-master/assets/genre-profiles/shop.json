@@ -1,0 +1,19 @@
+{
+  "kind": "shop",
+  "cash": 100,
+  "seed": 2,
+  "products": [
+    {
+      "id": "tea",
+      "ingredients": {
+        "leaf": 1
+      },
+      "price": 12,
+      "researchCost": 0
+    }
+  ],
+  "prices": {
+    "leaf": 2
+  },
+  "revision": "demo-1"
+}

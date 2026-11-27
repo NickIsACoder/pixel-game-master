@@ -1,0 +1,44 @@
+{
+  "assets": [
+    {
+      "id": "hero",
+      "kind": "character",
+      "license": "original demo",
+      "path": "hero.png",
+      "size": [
+        32,
+        32
+      ],
+      "source": "procedural demonstration",
+      "stage": "placeholder",
+      "transparent": true
+    },
+    {
+      "id": "grass",
+      "kind": "tile",
+      "license": "original demo",
+      "path": "grass.png",
+      "size": [
+        32,
+        32
+      ],
+      "source": "procedural demonstration",
+      "stage": "placeholder",
+      "transparent": false
+    },
+    {
+      "id": "panel",
+      "kind": "ui",
+      "license": "original demo",
+      "path": "panel.png",
+      "size": [
+        32,
+        32
+      ],
+      "source": "procedural demonstration",
+      "stage": "placeholder",
+      "transparent": true
+    }
+  ],
+  "schema": 1
+}

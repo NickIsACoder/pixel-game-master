@@ -1,0 +1,114 @@
+{
+  "assets": [
+    {
+      "alpha_partial_pixels": 0,
+      "bbox": [
+        9,
+        6,
+        23,
+        29
+      ],
+      "expected_size": [
+        32,
+        32
+      ],
+      "id": "hero",
+      "issues": [],
+      "kind": "character",
+      "license": "original demo",
+      "path": "hero.png",
+      "sha256": "cfd02317cf4339acac38223ac35441afe05fa12dae1c90dbe972d6568b737d9d",
+      "size": [
+        32,
+        32
+      ],
+      "source": "procedural demonstration",
+      "stage": "placeholder",
+      "transparent_pixels": 760,
+      "version": 1,
+      "visible_colors": [
+        "#253b32",
+        "#394857",
+        "#527962",
+        "#7b593d",
+        "#d6a97c"
+      ],
+      "warnings": []
+    },
+    {
+      "alpha_partial_pixels": 0,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ],
+      "expected_size": [
+        32,
+        32
+      ],
+      "id": "grass",
+      "issues": [],
+      "kind": "tile",
+      "license": "original demo",
+      "path": "grass.png",
+      "sha256": "6302bc15ef3aeeeaa2dadaa77c8365dffa359040c26315b202bf15d2aaabf532",
+      "size": [
+        32,
+        32
+      ],
+      "source": "procedural demonstration",
+      "stage": "placeholder",
+      "transparent_pixels": 0,
+      "version": 1,
+      "visible_colors": [
+        "#37604d",
+        "#527962"
+      ],
+      "warnings": []
+    },
+    {
+      "alpha_partial_pixels": 0,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ],
+      "expected_size": [
+        32,
+        32
+      ],
+      "id": "panel",
+      "issues": [],
+      "kind": "ui",
+      "license": "original demo",
+      "path": "panel.png",
+      "sha256": "247b2e283441accd9735011ce30f23f5686805e4657ff85c69a3ce350bcba2e3",
+      "size": [
+        32,
+        32
+      ],
+      "source": "procedural demonstration",
+      "stage": "placeholder",
+      "transparent_pixels": 40,
+      "version": 1,
+      "visible_colors": [
+        "#253b32",
+        "#527962",
+        "#b4a276",
+        "#d7bb77"
+      ],
+      "warnings": []
+    }
+  ],
+  "removed_ids": [],
+  "schema": 1,
+  "style_sha256": "9455d68e20afa49386df36d3d0a1fc371cda3abac084acaebb26fd7c8d2e3501",
+  "summary": {
+    "failed": 0,
+    "placeholders": 3,
+    "total": 3,
+    "warnings": 0
+  }
+}

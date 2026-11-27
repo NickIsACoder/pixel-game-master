@@ -1,0 +1,11 @@
+# Game design
+- Title / audience / platform:
+- Hook and core loop:
+- Controls and camera:
+- Vertical slice scope and acceptance criteria:
+- Progression and economy (sources, sinks, unlocks):
+- Content and difficulty:
+- UI screen inventory:
+- Art contract and asset list:
+- Architecture and save format:
+- Test plan / risks / unresolved decisions:

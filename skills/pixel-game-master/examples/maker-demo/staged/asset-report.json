@@ -1,0 +1,69 @@
+{
+  "passed": true,
+  "assets": [
+    {
+      "id": "hero_walk",
+      "file": "hero_walk.png",
+      "kind": "character",
+      "errors": [],
+      "warnings": [
+        "Semantic style, stray fragments, motion, seams, license and engine import require human/runtime review."
+      ],
+      "sha256": "ed1a2ad78b22228e2b9901f3871c77489a62f69df2540f6be82c36fc89205244",
+      "bytes": 1615,
+      "size": [
+        512,
+        256
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "empty_cells": [],
+      "edge_cells": [],
+      "destination": "assets/sprites/pgm_external/hero_walk.png"
+    },
+    {
+      "id": "grass",
+      "file": "grass.png",
+      "kind": "tileset",
+      "errors": [],
+      "warnings": [
+        "Semantic style, stray fragments, motion, seams, license and engine import require human/runtime review."
+      ],
+      "sha256": "32e525a3f6d4cde3c7555e91d64cc41357898803dd2375aba51aaa9a14e8f89f",
+      "bytes": 108,
+      "size": [
+        32,
+        32
+      ],
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "empty_cells": [],
+      "edge_cells": [
+        [
+          0,
+          0
+        ]
+      ],
+      "destination": "assets/sprites/pgm_external/grass.png"
+    },
+    {
+      "id": "panel_main",
+      "file": "panel_main.png",
+      "kind": "ui",
+      "errors": [],
+      "warnings": [
+        "Semantic style, stray fragments, motion, seams, license and engine import require human/runtime review."
+      ],
+      "sha256": "cef062571de2302b3492822c1a55f517e3de2a8c8800dd7aff0e26ec568f9f26",
+      "bytes": 195,
+      "size": [
+        48,
+        48
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "destination": "assets/image/pgm_external/panel_main.png"
+    }
+  ],
+  "scope": "offline structural QA, not engine validation or license verification"
+}

@@ -1,0 +1,7 @@
+{
+  "providers": [
+    {"id":"pixellab","enabled":false,"paid":true,"kinds":["character","tile","prop","building"]},
+    {"id":"image-generation","enabled":false,"paid":true,"kinds":["character","building","tile","ui","effect","prop","background"]},
+    {"id":"local-image-processing","enabled":false,"paid":false,"kinds":["character","building","tile","ui","effect","prop","background"]}
+  ]
+}

@@ -1,0 +1,8 @@
+# Optional PixelLab MCP provider
+Official setup: https://www.pixellab.ai/mcp
+Provider documentation: https://www.pixellab.ai/docs/ways-to-use-pixellab
+Official repository: https://github.com/pixellab-code/pixellab-mcp
+
+PixelLab offers a remote MCP server for characters, animation and tilesets. Select the current Codex setup snippet on the official page, use the client's supported authentication method and verify tool discovery. For stdio-only clients the official setup may use an MCP bridge. Do not invent tool names or parameters; inspect the actual MCP tool list and schemas at runtime. Do not place API keys in the Skill, art-style.json, Git, asset metadata or chat logs. Do not automatically install remote code, change the user's MCP settings, or spend credits without approval.
+
+When available, send the project art contract (view, native grid, outline, lighting, palette, direction/action, frame dimensions) and a valid reference if supported. Request a pilot. For asynchronous generation, use returned job identifiers and matching retrieval tools, respecting their current documented status and limits. Download actual artifacts through supported mechanisms; never claim an image was created based on a job ID alone. Keep raw output, record generation provenance and validate locally using art-factory.md. The provider may impose account, rate or credit limits. If absent or unavailable, continue with supplied images and local deterministic scripts, or request the needed source asset. This Skill contains no PixelLab client, credential or paid generation implementation; connection has not been tested by its author.

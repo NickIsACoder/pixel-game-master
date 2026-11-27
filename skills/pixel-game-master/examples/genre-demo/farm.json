@@ -1,0 +1,23 @@
+{
+  "cash": 218,
+  "day": 4,
+  "season": 1,
+  "weather": "sun",
+  "plots": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "animals": 1,
+  "feed": 1,
+  "eggs": 0,
+  "produce": {
+    "turnip": 0
+  },
+  "rng": 2479403867
+}

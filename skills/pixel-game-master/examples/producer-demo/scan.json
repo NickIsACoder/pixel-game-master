@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "project": "sample-game",
+  "creator_version_declared": null,
+  "markers": {
+    "assets": true,
+    "settings": false,
+    "package.json": false,
+    "tsconfig.json": false,
+    "art-style.json": true,
+    "game-design.md": true
+  },
+  "file_count": 7,
+  "extensions": {
+    ".json": 2,
+    ".md": 2,
+    ".ts": 3
+  },
+  "bytes_by_extension": {
+    ".json": 513,
+    ".md": 2578,
+    ".ts": 14534
+  },
+  "largest_assets": [],
+  "asset_bytes": 0,
+  "meta_count": 0,
+  "missing_meta_count": 3,
+  "missing_meta_sample": [
+    "assets/scripts/pgm/PixelGameSession.ts",
+    "assets/scripts/pgm/core.ts",
+    "assets/scripts/pgm/world.ts"
+  ],
+  "warnings": [
+    "some assets have no .meta; may be unimported, not necessarily broken"
+  ],
+  "incomplete": false,
+  "limitations": [
+    "static inventory only; no engine runtime, memory or FPS measurement",
+    "missing game features require manual source/design comparison"
+  ]
+}

@@ -1,0 +1,509 @@
+Pixel Game Master V8.5 test evidence
+52 Python + 54 JS/TS + 10 standalone Lua 5.4 tests = 116 passed. Cocos syntax only; no actual Maker/UrhoX/Cocos engine or device test. Staged sample is synthetic.
+
+=== python ===
+test_build_shape (test_engine_qa.TestEngineQA.test_build_shape) ... ok
+test_missing_meta_warns (test_engine_qa.TestEngineQA.test_missing_meta_warns) ... ok
+test_scene_and_meta (test_engine_qa.TestEngineQA.test_scene_and_meta) ... ok
+test_create (test_init_game.InitTests.test_create) ... ok
+test_no_overwrite (test_init_game.InitTests.test_no_overwrite) ... ok
+test_audio (test_maker_adapter.MakerTests.test_audio) ... ok
+test_duplicates_and_review (test_maker_adapter.MakerTests.test_duplicates_and_review) ... /mnt/data/v85-work/pixel-game-master/scripts/maker_adapter.py:75: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  extra={px[:3] for px in im.getdata() if px[3] and px[:3] not in allowed}
+ok
+test_grid_and_directions (test_maker_adapter.MakerTests.test_grid_and_directions) ... ok
+test_insets (test_maker_adapter.MakerTests.test_insets) ... ok
+test_palette_and_edge (test_maker_adapter.MakerTests.test_palette_and_edge) ... ok
+test_partial_alpha (test_maker_adapter.MakerTests.test_partial_alpha) ... ok
+test_path_escape (test_maker_adapter.MakerTests.test_path_escape) ... ok
+test_route (test_maker_adapter.MakerTests.test_route) ... ok
+test_stage (test_maker_adapter.MakerTests.test_stage) ... ok
+test_transparency (test_maker_adapter.MakerTests.test_transparency) ... ok
+test_all_road_masks (test_map_factory.MapTests.test_all_road_masks) ... ok
+test_astar (test_map_factory.MapTests.test_astar) ... ok
+test_bounds (test_map_factory.MapTests.test_bounds) ... ok
+test_bridge_collision (test_map_factory.MapTests.test_bridge_collision) ... ok
+test_determinism (test_map_factory.MapTests.test_determinism) ... ok
+test_export (test_map_factory.MapTests.test_export) ... ok
+test_sizes_and_seeds (test_map_factory.MapTests.test_sizes_and_seeds) ... ok
+test_validation_detects_damage (test_map_factory.MapTests.test_validation_detects_damage) ... ok
+test_align (test_pipeline.PipelineTests.test_align) ... ok
+test_alpha (test_pipeline.PipelineTests.test_alpha) ... /mnt/data/v85-work/pixel-game-master/scripts/pixel_pipeline.py:87: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  w,h=im.size; px=list(im.getdata()); removed_bg=removed_small=0
+ok
+test_atlas_round_trip (test_pipeline.PipelineTests.test_atlas_round_trip) ... ok
+test_boundary_clean_and_interior (test_pipeline.PipelineTests.test_boundary_clean_and_interior) ... ok
+test_cli (test_pipeline.PipelineTests.test_cli) ... ok
+test_palette (test_pipeline.PipelineTests.test_palette) ... /mnt/data/v85-work/pixel-game-master/scripts/pixel_pipeline.py:115: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  for r,g,b,a in im.getdata():
+ok
+test_reject_clipping (test_pipeline.PipelineTests.test_reject_clipping) ... ok
+test_strays_opt_in (test_pipeline.PipelineTests.test_strays_opt_in) ... /mnt/data/v85-work/pixel-game-master/scripts/pixel_pipeline.py:74: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  px = list(im.getdata()); w,h=im.size
+/mnt/data/v85-work/pixel-game-master/scripts/pixel_pipeline.py:59: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  visible = bytearray(v > 0 for v in im.getchannel('A').getdata())
+ok
+test_bad_plan (test_producer.ProducerTest.test_bad_plan) ... ok
+test_gate (test_producer.ProducerTest.test_gate) ... ok
+test_invalid_levels (test_producer.ProducerTest.test_invalid_levels) ... ok
+test_levels (test_producer.ProducerTest.test_levels) ... ok
+test_no_overwrite (test_producer.ProducerTest.test_no_overwrite) ... ok
+test_plan (test_producer.ProducerTest.test_plan) ... ok
+test_record (test_producer.ProducerTest.test_record) ... ok
+test_scan (test_producer.ProducerTest.test_scan) ... ok
+test_bad_slice (test_visual_factory.VisualTests.test_bad_slice) ... ok
+test_brief (test_visual_factory.VisualTests.test_brief) ... ok
+test_diff (test_visual_factory.VisualTests.test_diff) ... /mnt/data/v85-work/pixel-game-master/scripts/visual_factory.py:147: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  for pa,pb in zip(a.getdata(),b.getdata()):
+ok
+test_diff_size (test_visual_factory.VisualTests.test_diff_size) ... ok
+test_empty_palette (test_visual_factory.VisualTests.test_empty_palette) ... ok
+test_lock (test_visual_factory.VisualTests.test_lock) ... ok
+test_nine_slice (test_visual_factory.VisualTests.test_nine_slice) ... ok
+test_registry_approval (test_visual_factory.VisualTests.test_registry_approval) ... ok
+test_registry_palette_alpha (test_visual_factory.VisualTests.test_registry_palette_alpha) ... ok
+test_registry_path (test_visual_factory.VisualTests.test_registry_path) ... ok
+test_registry_unreviewed (test_visual_factory.VisualTests.test_registry_unreviewed) ... ok
+test_registry_version (test_visual_factory.VisualTests.test_registry_version) ... ok
+test_tamper (test_visual_factory.VisualTests.test_tamper) ... ok
+
+----------------------------------------------------------------------
+Ran 52 tests in 5.456s
+
+OK
+
+
+=== js ===
+
+> pixel-game-master-runtime@8.0.0 test
+> npm run build && node demo/build.cjs && node --test tests/*.test.cjs
+
+
+> pixel-game-master-runtime@8.0.0 build
+> tsc -p tsconfig.json
+
+TAP version 13
+# Subtest: recipe transaction and insufficient resources
+ok 1 - recipe transaction and insufficient resources
+  ---
+  duration_ms: 2.571147
+  type: 'test'
+  ...
+# Subtest: three sales unlock reward, no duplicate claim
+ok 2 - three sales unlock reward, no duplicate claim
+  ---
+  duration_ms: 1.629898
+  type: 'test'
+  ...
+# Subtest: building upgrade capped and atomic
+ok 3 - building upgrade capped and atomic
+  ---
+  duration_ms: 0.511692
+  type: 'test'
+  ...
+# Subtest: negative, fractional, overflow and prototype keys rejected
+ok 4 - negative, fractional, overflow and prototype keys rejected
+  ---
+  duration_ms: 0.467845
+  type: 'test'
+  ...
+# Subtest: snapshot and config not mutable from caller
+ok 5 - snapshot and config not mutable from caller
+  ---
+  duration_ms: 0.481986
+  type: 'test'
+  ...
+# Subtest: event unsubscribe and observer errors do not corrupt state
+ok 6 - event unsubscribe and observer errors do not corrupt state
+  ---
+  duration_ms: 0.486313
+  type: 'test'
+  ...
+# Subtest: save roundtrip, corrupt and unsupported versions
+ok 7 - save roundtrip, corrupt and unsupported versions
+  ---
+  duration_ms: 0.457029
+  type: 'test'
+  ...
+# Subtest: legacy v0 migration and malformed current save
+ok 8 - legacy v0 migration and malformed current save
+  ---
+  duration_ms: 0.403528
+  type: 'test'
+  ...
+# Subtest: A* detours, unreachable and invalid grid
+ok 9 - A* detours, unreachable and invalid grid
+  ---
+  duration_ms: 0.811474
+  type: 'test'
+  ...
+# Subtest: path steps and portal only at entrance
+ok 10 - path steps and portal only at entrance
+  ---
+  duration_ms: 0.842991
+  type: 'test'
+  ...
+# Subtest: invalid portal rejected, path stops on external teleport
+ok 11 - invalid portal rejected, path stops on external teleport
+  ---
+  duration_ms: 0.27207
+  type: 'test'
+  ...
+# Subtest: NPC schedule changes destination
+ok 12 - NPC schedule changes destination
+  ---
+  duration_ms: 0.256978
+  type: 'test'
+  ...
+# Subtest: camera bounds and visible chunks
+ok 13 - camera bounds and visible chunks
+  ---
+  duration_ms: 0.244629
+  type: 'test'
+  ...
+# Subtest: pool reuse and double release protection
+ok 14 - pool reuse and double release protection
+  ---
+  duration_ms: 0.17904
+  type: 'test'
+  ...
+# Subtest: standalone HTML script with simulated DOM: buttons, storage and portal
+ok 15 - standalone HTML script with simulated DOM: buttons, storage and portal
+  ---
+  duration_ms: 16.130142
+  type: 'test'
+  ...
+# Subtest: genre restore football
+ok 16 - genre restore football
+  ---
+  duration_ms: 2.967635
+  type: 'test'
+  ...
+# Subtest: genre restore puzzle
+ok 17 - genre restore puzzle
+  ---
+  duration_ms: 0.971234
+  type: 'test'
+  ...
+# Subtest: genre restore shop
+ok 18 - genre restore shop
+  ---
+  duration_ms: 0.78247
+  type: 'test'
+  ...
+# Subtest: genre restore rpg
+ok 19 - genre restore rpg
+  ---
+  duration_ms: 0.622088
+  type: 'test'
+  ...
+# Subtest: genre restore farm
+ok 20 - genre restore farm
+  ---
+  duration_ms: 1.262434
+  type: 'test'
+  ...
+# Subtest: genre restore city
+ok 21 - genre restore city
+  ---
+  duration_ms: 1.333761
+  type: 'test'
+  ...
+# Subtest: tampered state, incompatible profile and disallowed commands rejected without changing state
+ok 22 - tampered state, incompatible profile and disallowed commands rejected without changing state
+  ---
+  duration_ms: 0.754838
+  type: 'test'
+  ...
+# Subtest: journal rejected mutation and exception rollback
+ok 23 - journal rejected mutation and exception rollback
+  ---
+  duration_ms: 0.208734
+  type: 'test'
+  ...
+# Subtest: storage missing, write and corrupt read
+ok 24 - storage missing, write and corrupt read
+  ---
+  duration_ms: 0.667196
+  type: 'test'
+  ...
+# Subtest: coordinate conversion all cells and outside
+ok 25 - coordinate conversion all cells and outside
+  ---
+  duration_ms: 0.499333
+  type: 'test'
+  ...
+# Subtest: camera zoom anchor invariant and boundary clamps
+ok 26 - camera zoom anchor invariant and boundary clamps
+  ---
+  duration_ms: 0.456969
+  type: 'test'
+  ...
+# Subtest: drag pinch and finger change
+ok 27 - drag pinch and finger change
+  ---
+  duration_ms: 0.214143
+  type: 'test'
+  ...
+# Subtest: animation actions lock motion and death is terminal
+ok 28 - animation actions lock motion and death is terminal
+  ---
+  duration_ms: 0.148043
+  type: 'test'
+  ...
+# Subtest: modal stack maintains top and avoids duplicates
+ok 29 - modal stack maintains top and avoids duplicates
+  ---
+  duration_ms: 0.235736
+  type: 'test'
+  ...
+# Subtest: chunk coalesces duplicate, ignores stale and disposes on close
+ok 30 - chunk coalesces duplicate, ignores stale and disposes on close
+  ---
+  duration_ms: 0.449918
+  type: 'test'
+  ...
+# Subtest: chunk retries failed load and late result after close never activates
+ok 31 - chunk retries failed load and late result after close never activates
+  ---
+  duration_ms: 0.243367
+  type: 'test'
+  ...
+# Subtest: explicit legacy migration must pass replay validation
+ok 32 - explicit legacy migration must pass replay validation
+  ---
+  duration_ms: 0.529818
+  type: 'test'
+  ...
+# Subtest: all six shipped JSON profiles instantiate and round-trip
+ok 33 - all six shipped JSON profiles instantiate and round-trip
+  ---
+  duration_ms: 1.371467
+  type: 'test'
+  ...
+# Subtest: football fixture pairs unique, odd/even team counts
+ok 34 - football fixture pairs unique, odd/even team counts
+  ---
+  duration_ms: 1.234391
+  type: 'test'
+  ...
+# Subtest: football lineup formation, training, recovery, transfers and youth
+ok 35 - football lineup formation, training, recovery, transfers and youth
+  ---
+  duration_ms: 1.144406
+  type: 'test'
+  ...
+# Subtest: football full season deterministic and points conserved
+ok 36 - football full season deterministic and points conserved
+  ---
+  duration_ms: 2.906693
+  type: 'test'
+  ...
+# Subtest: football blocked match does not advance or charge
+ok 37 - football blocked match does not advance or charge
+  ---
+  duration_ms: 0.462347
+  type: 'test'
+  ...
+# Subtest: pixel group uses four neighbors, gravity and no mutation
+ok 38 - pixel group uses four neighbors, gravity and no mutation
+  ---
+  duration_ms: 0.500795
+  type: 'test'
+  ...
+# Subtest: pixel generator deterministic and all certificates replay
+ok 39 - pixel generator deterministic and all certificates replay
+  ---
+  duration_ms: 240.817207
+  type: 'test'
+  ...
+# Subtest: pixel generated paired columns tolerate arbitrary legal moves
+ok 40 - pixel generated paired columns tolerate arbitrary legal moves
+  ---
+  duration_ms: 32.311189
+  type: 'test'
+  ...
+# Subtest: pixel undo score and state, stuck board
+ok 41 - pixel undo score and state, stuck board
+  ---
+  duration_ms: 0.3317
+  type: 'test'
+  ...
+# Subtest: shop daily orders, stock and duplicate serving protection
+ok 42 - shop daily orders, stock and duplicate serving protection
+  ---
+  duration_ms: 0.862991
+  type: 'test'
+  ...
+# Subtest: shop expansion increases demand and franchises pay royalty
+ok 43 - shop expansion increases demand and franchises pay royalty
+  ---
+  duration_ms: 0.45786
+  type: 'test'
+  ...
+# Subtest: shop unaffordable or invalid stock does not mutate
+ok 44 - shop unaffordable or invalid stock does not mutate
+  ---
+  duration_ms: 0.295896
+  type: 'test'
+  ...
+# Subtest: RPG battle win grants loot once and levels up
+ok 45 - RPG battle win grants loot once and levels up
+  ---
+  duration_ms: 0.295366
+  type: 'test'
+  ...
+# Subtest: RPG guard, loss, recovery and invalid actions
+ok 46 - RPG guard, loss, recovery and invalid actions
+  ---
+  duration_ms: 0.180943
+  type: 'test'
+  ...
+# Subtest: farm growth, harvest and inventory sales
+ok 47 - farm growth, harvest and inventory sales
+  ---
+  duration_ms: 0.444049
+  type: 'test'
+  ...
+# Subtest: farm seasonal expiry, deterministic weather, animal feed
+ok 48 - farm seasonal expiry, deterministic weather, animal feed
+  ---
+  duration_ms: 0.264769
+  type: 'test'
+  ...
+# Subtest: city footprints reject overlap and out-of-bounds atomically
+ok 49 - city footprints reject overlap and out-of-bounds atomically
+  ---
+  duration_ms: 0.28531
+  type: 'test'
+  ...
+# Subtest: city road connectivity and power supply gate population and income
+ok 50 - city road connectivity and power supply gate population and income
+  ---
+  duration_ms: 0.564802
+  type: 'test'
+  ...
+# Subtest: city isolated interior roads do not count as connected
+ok 51 - city isolated interior roads do not count as connected
+  ---
+  duration_ms: 0.102405
+  type: 'test'
+  ...
+# Subtest: seeded simulation repeatable and reports attempts and quantiles
+ok 52 - seeded simulation repeatable and reports attempts and quantiles
+  ---
+  duration_ms: 6.258547
+  type: 'test'
+  ...
+# Subtest: blocked actions stay atomic
+ok 53 - blocked actions stay atomic
+  ---
+  duration_ms: 1.125137
+  type: 'test'
+  ...
+# Subtest: unknown action and excessive simulation rejected
+ok 54 - unknown action and excessive simulation rejected
+  ---
+  duration_ms: 0.255516
+  type: 'test'
+  ...
+1..54
+# tests 54
+# suites 0
+# pass 54
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 417.843758
+
+
+=== lua ===
+PASS atomic trade
+PASS overflow rejected
+PASS path
+PASS sprite rect/frame
+PASS football training
+PASS pixel puzzle
+PASS shop
+PASS rpg
+PASS farm
+PASS city
+10 Lua tests passed
+Lua 5.4 shared-library runtime exit: 0
+
+
+=== cocos ===
+9 adapter files syntax/transpilation OK; actual cc type-check and engine runtime NOT performed
+
+
+=== stage ===
+{
+  "passed": true,
+  "assets": [
+    {
+      "id": "hero_walk",
+      "file": "hero_walk.png",
+      "kind": "character",
+      "errors": [],
+      "warnings": [
+        "Semantic style, stray fragments, motion, seams, license and engine import require human/runtime review."
+      ],
+      "sha256": "ed1a2ad78b22228e2b9901f3871c77489a62f69df2540f6be82c36fc89205244",
+      "bytes": 1615,
+      "size": [
+        512,
+        256
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "empty_cells": [],
+      "edge_cells": [],
+      "destination": "assets/sprites/pgm_external/hero_walk.png"
+    },
+    {
+      "id": "grass",
+      "file": "grass.png",
+      "kind": "tileset",
+      "errors": [],
+      "warnings": [
+        "Semantic style, stray fragments, motion, seams, license and engine import require human/runtime review."
+      ],
+      "sha256": "32e525a3f6d4cde3c7555e91d64cc41357898803dd2375aba51aaa9a14e8f89f",
+      "bytes": 108,
+      "size": [
+        32,
+        32
+      ],
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "empty_cells": [],
+      "edge_cells": [
+        [
+          0,
+          0
+        ]
+      ],
+      "destination": "assets/sprites/pgm_external/grass.png"
+    },
+    {
+      "id": "panel_main",
+      "file": "panel_main.png",
+      "kind": "ui",
+      "errors": [],
+      "warnings": [
+        "Semantic style, stray fragments, motion, seams, license and engine import require human/runtime review."
+      ],
+      "sha256": "cef062571de2302b3492822c1a55f517e3de2a8c8800dd7aff0e26ec568f9f26",
+      "bytes": 195,
+      "size": [
+        48,
+        48
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "destination": "assets/image/pgm_external/panel_main.png"
+    }
+  ],
+  "scope": "offline structural QA, not engine validation or license verification"
+}

@@ -1,0 +1,126 @@
+{
+  "type": "static_asset_audit",
+  "files": 29,
+  "meta_uuids": 0,
+  "errors": [],
+  "warnings": [
+    {
+      "path": "assets/resources/pgm/profiles/city.json",
+      "issue": "missing meta (may not yet be imported)"
+    },
+    {
+      "path": "assets/resources/pgm/profiles/farm.json",
+      "issue": "missing meta (may not yet be imported)"
+    },
+    {
+      "path": "assets/resources/pgm/profiles/football.json",
+      "issue": "missing meta (may not yet be imported)"
+    },
+    {
+      "path": "assets/resources/pgm/profiles/puzzle.json",
+      "issue": "missing meta (may not yet be imported)"
+    },
+    {
+      "path": "assets/resources/pgm/profiles/rpg.json",
+      "issue": "missing meta (may not yet be imported)"
+    },
+    {
+      "path": "assets/resources/pgm/profiles/shop.json",
+      "issue": "missing meta (may not yet be imported)"
+    },
+    {
+      "path": "assets/scripts/pgm/PixelGameSession.ts",
+      "issue": "missing meta (may not yet be imported)"
+    },
+    {
+      "path": "assets/scripts/pgm/city.ts",
+      "issue": "missing meta (may not yet be imported)"
+    },
+    {
+      "path": "assets/scripts/pgm/core.ts",
+      "issue": "missing meta (may not yet be imported)"
+    },
+    {
+      "path": "assets/scripts/pgm/engine.ts",
+      "issue": "missing meta (may not yet be imported)"
+    },
+    {
+      "path": "assets/scripts/pgm/farm.ts",
+      "issue": "missing meta (may not yet be imported)"
+    },
+    {
+      "path": "assets/scripts/pgm/football.ts",
+      "issue": "missing meta (may not yet be imported)"
+    },
+    {
+      "path": "assets/scripts/pgm/genre-session.ts",
+      "issue": "missing meta (may not yet be imported)"
+    },
+    {
+      "path": "assets/scripts/pgm/genre-utils.ts",
+      "issue": "missing meta (may not yet be imported)"
+    },
+    {
+      "path": "assets/scripts/pgm/genres.ts",
+      "issue": "missing meta (may not yet be imported)"
+    },
+    {
+      "path": "assets/scripts/pgm/journal.ts",
+      "issue": "missing meta (may not yet be imported)"
+    },
+    {
+      "path": "assets/scripts/pgm/pixel-puzzle.ts",
+      "issue": "missing meta (may not yet be imported)"
+    },
+    {
+      "path": "assets/scripts/pgm/rpg.ts",
+      "issue": "missing meta (may not yet be imported)"
+    },
+    {
+      "path": "assets/scripts/pgm/shop.ts",
+      "issue": "missing meta (may not yet be imported)"
+    },
+    {
+      "path": "assets/scripts/pgm/world.ts",
+      "issue": "missing meta (may not yet be imported)"
+    },
+    {
+      "path": "assets/scripts/pgm/v8/PGMActor.ts",
+      "issue": "missing meta (may not yet be imported)"
+    },
+    {
+      "path": "assets/scripts/pgm/v8/PGMChunks.ts",
+      "issue": "missing meta (may not yet be imported)"
+    },
+    {
+      "path": "assets/scripts/pgm/v8/PGMGenreSession.ts",
+      "issue": "missing meta (may not yet be imported)"
+    },
+    {
+      "path": "assets/scripts/pgm/v8/PGMGridDriver.ts",
+      "issue": "missing meta (may not yet be imported)"
+    },
+    {
+      "path": "assets/scripts/pgm/v8/PGMJoystick.ts",
+      "issue": "missing meta (may not yet be imported)"
+    },
+    {
+      "path": "assets/scripts/pgm/v8/PGMSceneRouter.ts",
+      "issue": "missing meta (may not yet be imported)"
+    },
+    {
+      "path": "assets/scripts/pgm/v8/PGMShopHUD.ts",
+      "issue": "missing meta (may not yet be imported)"
+    },
+    {
+      "path": "assets/scripts/pgm/v8/PGMUI.ts",
+      "issue": "missing meta (may not yet be imported)"
+    },
+    {
+      "path": "assets/scripts/pgm/v8/PGMViewport.ts",
+      "issue": "missing meta (may not yet be imported)"
+    }
+  ],
+  "passed": true,
+  "engine_verified": false
+}

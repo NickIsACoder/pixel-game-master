@@ -1,0 +1,1 @@
+{"id":"d001","decision":"Use a deterministic grid for the prototype","reason":"Makes pathfinding reproducible","evidence":"tests/pathfinding.log"}

@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "waves": [
+    [
+      "design"
+    ],
+    [
+      "art",
+      "gameplay"
+    ],
+    [
+      "integration"
+    ],
+    [
+      "release"
+    ]
+  ],
+  "ready": [
+    "design"
+  ],
+  "counts": {
+    "todo": 5
+  },
+  "tasks": [
+    {
+      "id": "design",
+      "status": "todo",
+      "depends_on": [],
+      "acceptance": [
+        "Core loop and target device documented"
+      ]
+    },
+    {
+      "id": "art",
+      "status": "todo",
+      "depends_on": [
+        "design"
+      ],
+      "acceptance": [
+        "Style contract reviewed and assets validated"
+      ]
+    },
+    {
+      "id": "gameplay",
+      "status": "todo",
+      "depends_on": [
+        "design"
+      ],
+      "acceptance": [
+        "Core runtime tests pass"
+      ]
+    },
+    {
+      "id": "integration",
+      "status": "todo",
+      "depends_on": [
+        "art",
+        "gameplay"
+      ],
+      "acceptance": [
+        "Creator compiles and gameplay runs"
+      ]
+    },
+    {
+      "id": "release",
+      "status": "todo",
+      "depends_on": [
+        "integration"
+      ],
+      "acceptance": [
+        "Device tests and platform checks evidenced"
+      ]
+    }
+  ]
+}

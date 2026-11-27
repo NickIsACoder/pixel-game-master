@@ -1,0 +1,16 @@
+import {integer,clone,id,add,Random} from './genre-utils';
+export type Product={id:string;ingredients:Record<string,number>;price:number;researchCost:number};
+export type Channel='walkin'|'delivery';
+export class Shop {
+ private cash:number;private stock:Record<string,number>={};private products:Product[];private unlocked:string[]=[];private staff=0;private branches=1;private franchises=0;private day=1;private sold=0;private rng:Random;private orders:{id:number;product:string;channel:Channel;expires:number}[]=[];private serial=0;private opened=false;
+ constructor(cash:number,products:Product[],seed=1){this.cash=integer(cash,0,Number.MAX_SAFE_INTEGER);if(!products.length||new Set(products.map(p=>p.id)).size!==products.length)throw Error('invalid products');for(const p of products){id(p.id);integer(p.price,1,1000000);integer(p.researchCost,0,1000000);if(!Object.keys(p.ingredients).length)throw Error('empty recipe');for(const [k,v] of Object.entries(p.ingredients)){id(k);integer(v,1,10000);}}this.products=clone(products);this.unlocked=products.filter(p=>p.researchCost===0).map(p=>p.id);if(!this.unlocked.length)throw Error('no starter recipe');this.rng=new Random(seed);}
+ snapshot(){return clone({cash:this.cash,stock:this.stock,unlocked:this.unlocked,staff:this.staff,branches:this.branches,franchises:this.franchises,day:this.day,sold:this.sold,orders:this.orders,serial:this.serial,opened:this.opened,rng:this.rng.state});}
+ restock(k:string,qty:number,unitCost:number){id(k);integer(qty,1,100000);integer(unitCost,1,100000);if(!this.products.some(p=>Object.keys(p.ingredients).includes(k)))return false;const cost=qty*unitCost;if(this.cash<cost)return false;const amount=add(this.stock[k]??0,qty);this.cash-=cost;this.stock[k]=amount;return true;}
+ research(k:string){const p=this.products.find(p=>p.id===k);if(!p||this.unlocked.includes(k)||this.cash<p.researchCost)return false;this.cash-=p.researchCost;this.unlocked.push(k);return true;}
+ hire(){if(this.cash<50||this.staff>=20)return false;this.cash-=50;this.staff++;return true;}
+ expand(){if(this.cash<300||this.branches>=10)return false;this.cash-=300;this.branches++;return true;}
+ franchise(){if(this.branches<3||this.franchises>=10||this.cash<100)return false;this.cash-=100;this.franchises++;return true;}
+ openDay(){if(this.opened) return false;this.opened=true;const n=Math.min(60,3*this.branches+this.staff);for(let i=0;i<n;i++){const channel=this.rng.next()<.35?'delivery':'walkin';this.orders.push({id:++this.serial,product:this.unlocked[this.rng.int(this.unlocked.length)],channel,expires:this.day});}return true;}
+ serve(k:number){const o=this.orders.find(o=>o.id===k);if(!o||o.expires!==this.day)return false;const p=this.products.find(p=>p.id===o.product)!;if(Object.entries(p.ingredients).some(([k,v])=>(this.stock[k]??0)<v))return false;const net=o.channel==='delivery'?Math.floor(p.price*.8):p.price;const cash=add(this.cash,net);for(const [k,v] of Object.entries(p.ingredients))this.stock[k]-=v;this.cash=cash;this.sold++;this.orders=this.orders.filter(o=>o.id!==k);return true;}
+ closeDay(){if(!this.opened)return false;const wage=this.staff*5+this.branches*3,royalty=this.franchises*10;if(this.cash+royalty<wage)return false;this.cash=add(this.cash,royalty)-wage;this.orders=[];this.opened=false;this.day++;return true;}
+}

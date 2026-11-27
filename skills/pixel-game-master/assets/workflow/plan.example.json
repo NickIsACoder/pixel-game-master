@@ -1,0 +1,14 @@
+{
+  "art_direction": "示例：溫暖田園像素風，斜俯視，左上光源，硬邊像素，人物和攤位同一比例；以已批准參考圖為準",
+  "profile": {"tile_size":[32,32],"character_frame":[64,64],"directions":["down","left","right","up"],"max_texture_px":2048,"max_file_bytes":16777216,"palette":[]},
+  "assets": [
+    {"id":"hero_walk","file":"hero_walk.png","kind":"character","size":[512,256],"grid":{"cell":[64,64],"cols":8,"rows":4,"margin":0,"spacing":0},"directions":["down","left","right","up"],"action":"walk","fps":10,"pivot":[32,56],"loop":true,"purpose":"店主行走","visual_description":"短髮、圍裙的店主；四向走路、手自然擺動"},
+    {"id":"panel_main","file":"panel_main.png","kind":"ui","size":[48,48],"insets":[6,6,6,6],"purpose":"店鋪訂單面板","visual_description":"木框、奶油色底、四角裝飾不超出邊框"}
+  ],
+  "tasks": [
+    {"id":"core","title":"製作售賣核心","depends_on":[],"assets":[],"acceptance":["交易原子化、資源不足不扣款，測試通過"]},
+    {"id":"hero","title":"角色動畫接入","depends_on":["core"],"assets":["hero_walk"],"acceptance":["四方向動作、連續播放、無跨格"]},
+    {"id":"hud","title":"訂單面板","depends_on":["core"],"assets":["panel_main"],"acceptance":["九宮格、按鈕操作、文字獨立"]},
+    {"id":"integration","title":"整合試玩","depends_on":["hero","hud"],"assets":[],"acceptance":["完成一次完整經營循環，記錄真實預覽及未測項"]}
+  ]
+}

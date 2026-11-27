@@ -1,0 +1,226 @@
+{
+  "state": {
+    "players": [
+      {
+        "id": "p0",
+        "role": "GK",
+        "skill": 55,
+        "fitness": 100,
+        "age": 22,
+        "wage": 2,
+        "value": 30
+      },
+      {
+        "id": "p1",
+        "role": "DF",
+        "skill": 56,
+        "fitness": 100,
+        "age": 23,
+        "wage": 2,
+        "value": 30
+      },
+      {
+        "id": "p2",
+        "role": "DF",
+        "skill": 57,
+        "fitness": 100,
+        "age": 24,
+        "wage": 2,
+        "value": 30
+      },
+      {
+        "id": "p3",
+        "role": "DF",
+        "skill": 58,
+        "fitness": 100,
+        "age": 25,
+        "wage": 2,
+        "value": 30
+      },
+      {
+        "id": "p4",
+        "role": "DF",
+        "skill": 59,
+        "fitness": 100,
+        "age": 26,
+        "wage": 2,
+        "value": 30
+      },
+      {
+        "id": "p5",
+        "role": "MF",
+        "skill": 60,
+        "fitness": 100,
+        "age": 27,
+        "wage": 2,
+        "value": 30
+      },
+      {
+        "id": "p6",
+        "role": "MF",
+        "skill": 61,
+        "fitness": 100,
+        "age": 28,
+        "wage": 2,
+        "value": 30
+      },
+      {
+        "id": "p7",
+        "role": "MF",
+        "skill": 62,
+        "fitness": 100,
+        "age": 22,
+        "wage": 2,
+        "value": 30
+      },
+      {
+        "id": "p8",
+        "role": "MF",
+        "skill": 63,
+        "fitness": 100,
+        "age": 23,
+        "wage": 2,
+        "value": 30
+      },
+      {
+        "id": "p9",
+        "role": "FW",
+        "skill": 64,
+        "fitness": 100,
+        "age": 24,
+        "wage": 2,
+        "value": 30
+      },
+      {
+        "id": "p10",
+        "role": "FW",
+        "skill": 65,
+        "fitness": 100,
+        "age": 25,
+        "wage": 2,
+        "value": 30
+      }
+    ],
+    "cash": 1094,
+    "matches": [
+      {
+        "home": "club",
+        "away": "east",
+        "homeGoals": 2,
+        "awayGoals": 1
+      },
+      {
+        "home": "rival",
+        "away": "town",
+        "homeGoals": 2,
+        "awayGoals": 2
+      },
+      {
+        "home": "town",
+        "away": "club",
+        "homeGoals": 2,
+        "awayGoals": 1
+      },
+      {
+        "home": "rival",
+        "away": "east",
+        "homeGoals": 0,
+        "awayGoals": 3
+      },
+      {
+        "home": "club",
+        "away": "rival",
+        "homeGoals": 4,
+        "awayGoals": 1
+      },
+      {
+        "home": "town",
+        "away": "east",
+        "homeGoals": 2,
+        "awayGoals": 1
+      }
+    ],
+    "lineup": [
+      "p0",
+      "p1",
+      "p2",
+      "p3",
+      "p4",
+      "p5",
+      "p6",
+      "p7",
+      "p8",
+      "p9",
+      "p10"
+    ],
+    "schedule": [
+      [
+        "club",
+        "east"
+      ],
+      [
+        "rival",
+        "town"
+      ],
+      [
+        "town",
+        "club"
+      ],
+      [
+        "rival",
+        "east"
+      ],
+      [
+        "club",
+        "rival"
+      ],
+      [
+        "town",
+        "east"
+      ]
+    ],
+    "rng": 2187141202
+  },
+  "table": [
+    {
+      "id": "town",
+      "played": 3,
+      "won": 2,
+      "drawn": 1,
+      "lost": 0,
+      "gf": 6,
+      "ga": 4,
+      "points": 7
+    },
+    {
+      "id": "club",
+      "played": 3,
+      "won": 2,
+      "drawn": 0,
+      "lost": 1,
+      "gf": 7,
+      "ga": 4,
+      "points": 6
+    },
+    {
+      "id": "east",
+      "played": 3,
+      "won": 1,
+      "drawn": 0,
+      "lost": 2,
+      "gf": 5,
+      "ga": 4,
+      "points": 3
+    },
+    {
+      "id": "rival",
+      "played": 3,
+      "won": 0,
+      "drawn": 1,
+      "lost": 2,
+      "gf": 3,
+      "ga": 9,
+      "points": 1
+    }
+  ]
+}

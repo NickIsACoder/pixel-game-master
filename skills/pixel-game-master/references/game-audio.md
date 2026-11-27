@@ -1,0 +1,2 @@
+# Game audio
+Define mood, duration, loop and target format. Use original or properly licensed audio. Generate with available synthesis or audio tools; do not claim synthesized effects are realistic recordings. Keep BGM and SFX separate, normalize without clipping, inspect loop boundaries and provide previews. For game integration ensure independent volume, mute persistence, lifecycle pause/resume and platform audio unlock restrictions. Test on device where possible. Use WAV masters and platform-supported compressed derivatives when appropriate.

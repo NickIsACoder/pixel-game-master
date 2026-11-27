@@ -1,0 +1,15 @@
+{
+  "projection": "top-down-oblique",
+  "tileSizePx": 32,
+  "characterFramePx": [64, 64],
+  "characterPivotNormalized": [0.5, 0.125],
+  "pivotOrigin": "bottom-left",
+  "directions": ["down", "left", "right", "up"],
+  "walkFrames": 8,
+  "walkFps": 10,
+  "lighting": "upper-left",
+  "palette": [],
+  "outline": "project-defined",
+  "sampling": "nearest",
+  "designResolution": [720, 1280]
+}

@@ -1,0 +1,1 @@
+{"assets":[{"id":"example_walk_down_000","category":"character","source":"raw/example.png","license":"verify-before-use","size":[64,64],"projection":"project-defined","transparent":true,"direction":"down","action":"walk","frame":0,"fps":10,"anchorPxTopLeft":[32,55],"output":"processed/walk_down_000.png","status":"pending-review"}]}

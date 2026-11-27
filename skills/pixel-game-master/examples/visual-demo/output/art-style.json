@@ -1,0 +1,40 @@
+{
+  "characterFramePx": [
+    32,
+    32
+  ],
+  "characterPivotNormalized": [
+    0.5,
+    0.125
+  ],
+  "designResolution": [
+    720,
+    1280
+  ],
+  "directions": [
+    "down",
+    "left",
+    "right",
+    "up"
+  ],
+  "lighting": "upper-left",
+  "outline": "project-defined",
+  "palette": [
+    "#253b32",
+    "#b4a276",
+    "#d7bb77",
+    "#f4ead0",
+    "#a95a53",
+    "#527962",
+    "#37604d",
+    "#7b593d",
+    "#d6a97c",
+    "#394857"
+  ],
+  "pivotOrigin": "bottom-left",
+  "projection": "top-down-oblique",
+  "sampling": "nearest",
+  "tileSizePx": 32,
+  "walkFps": 10,
+  "walkFrames": 8
+}

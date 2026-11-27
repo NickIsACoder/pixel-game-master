@@ -1,0 +1,115 @@
+{
+  "kind": "football",
+  "club": "club",
+  "players": [
+    {
+      "id": "p0",
+      "role": "GK",
+      "skill": 60,
+      "fitness": 100,
+      "age": 22,
+      "wage": 1,
+      "value": 10
+    },
+    {
+      "id": "p1",
+      "role": "DF",
+      "skill": 60,
+      "fitness": 100,
+      "age": 22,
+      "wage": 1,
+      "value": 10
+    },
+    {
+      "id": "p2",
+      "role": "DF",
+      "skill": 60,
+      "fitness": 100,
+      "age": 22,
+      "wage": 1,
+      "value": 10
+    },
+    {
+      "id": "p3",
+      "role": "DF",
+      "skill": 60,
+      "fitness": 100,
+      "age": 22,
+      "wage": 1,
+      "value": 10
+    },
+    {
+      "id": "p4",
+      "role": "DF",
+      "skill": 60,
+      "fitness": 100,
+      "age": 22,
+      "wage": 1,
+      "value": 10
+    },
+    {
+      "id": "p5",
+      "role": "MF",
+      "skill": 60,
+      "fitness": 100,
+      "age": 22,
+      "wage": 1,
+      "value": 10
+    },
+    {
+      "id": "p6",
+      "role": "MF",
+      "skill": 60,
+      "fitness": 100,
+      "age": 22,
+      "wage": 1,
+      "value": 10
+    },
+    {
+      "id": "p7",
+      "role": "MF",
+      "skill": 60,
+      "fitness": 100,
+      "age": 22,
+      "wage": 1,
+      "value": 10
+    },
+    {
+      "id": "p8",
+      "role": "MF",
+      "skill": 60,
+      "fitness": 100,
+      "age": 22,
+      "wage": 1,
+      "value": 10
+    },
+    {
+      "id": "p9",
+      "role": "FW",
+      "skill": 60,
+      "fitness": 100,
+      "age": 22,
+      "wage": 1,
+      "value": 10
+    },
+    {
+      "id": "p10",
+      "role": "FW",
+      "skill": 60,
+      "fitness": 100,
+      "age": 22,
+      "wage": 1,
+      "value": 10
+    }
+  ],
+  "rivals": [
+    {
+      "id": "rival",
+      "rating": 55
+    }
+  ],
+  "market": [],
+  "cash": 100,
+  "seed": 2,
+  "revision": "demo-1"
+}

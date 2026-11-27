@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "profile": "shop:demo-1:637bfd4a",
+  "actions": [
+    {
+      "name": "restock",
+      "args": [
+        "leaf",
+        10
+      ]
+    },
+    {
+      "name": "open",
+      "args": []
+    },
+    {
+      "name": "serve",
+      "args": [
+        1
+      ]
+    },
+    {
+      "name": "serve",
+      "args": [
+        2
+      ]
+    },
+    {
+      "name": "serve",
+      "args": [
+        3
+      ]
+    },
+    {
+      "name": "close",
+      "args": []
+    }
+  ],
+  "state": {
+    "cash": 107,
+    "stock": {
+      "leaf": 7
+    },
+    "unlocked": [
+      "tea"
+    ],
+    "staff": 0,
+    "branches": 1,
+    "franchises": 0,
+    "day": 2,
+    "sold": 3,
+    "orders": [],
+    "serial": 3,
+    "opened": false,
+    "rng": 503495672
+  }
+}

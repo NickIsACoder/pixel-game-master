@@ -1,0 +1,58 @@
+{
+  "profile": {
+    "tile_size": [
+      32,
+      32
+    ],
+    "character_frame": [
+      64,
+      64
+    ],
+    "directions": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ],
+    "palette": [],
+    "max_texture_px": 2048,
+    "max_file_bytes": 16777216
+  },
+  "assets": [
+    {
+      "id": "hero_walk",
+      "kind": "character",
+      "file": "hero_walk.png",
+      "size": [
+        512,
+        256
+      ],
+      "source": "fill actual creator/tool",
+      "license": "pending",
+      "review": "pending",
+      "grid": {
+        "cell": [
+          64,
+          64
+        ],
+        "cols": 8,
+        "rows": 4,
+        "margin": 0,
+        "spacing": 0
+      },
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "action": "walk",
+      "fps": 10,
+      "pivot": [
+        32,
+        56
+      ],
+      "loop": true
+    }
+  ]
+}

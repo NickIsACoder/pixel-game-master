@@ -1,0 +1,303 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>街角茶攤 · Pixel Game Master V4</title><style>
+*{box-sizing:border-box}body{background:#172c28;color:#f6e9c6;font:15px system-ui,sans-serif;margin:0}main{max-width:540px;margin:auto;padding:20px}header{display:flex;align-items:end;justify-content:space-between}h1{font-size:25px;margin:0}small{color:#c1c7ac}#stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}.stat,section{border:2px solid #62765a;background:#233b32;padding:12px}.stat strong{display:block;font-size:23px;color:#f8d785}canvas{width:100%;image-rendering:pixelated;display:block;border:3px solid #9caa7e;touch-action:manipulation}h2{font-size:15px;margin:0 0 10px}section{margin-top:12px}.buttons{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}button{font:inherit;color:#222c20;background:#ead9a5;border:0;border-bottom:4px solid #aa8d55;padding:12px 5px;cursor:pointer;font-weight:650}button:disabled{opacity:.45;cursor:not-allowed}button:active{transform:translateY(2px)}#msg{min-height:24px;color:#f6d37e}#quest{line-height:1.8}footer{margin:15px 0;color:#b6c5ad;font-size:12px}.util button{background:#a9c2a1;border-bottom-color:#68886c}.hint{font-size:12px;margin:6px 0}</style><main><header><div><small>PIXEL GAME MASTER / V4 DEMO</small><h1>街角茶攤</h1></div><strong id="day"></strong></header><div id="stats"></div><canvas id="map" width="320" height="192" aria-label="可點擊的格子地圖"></canvas><p class="hint">點擊可行走的格子移動；站在黃色傳送門再點「進入／離開」。</p><section><h2>經營操作</h2><div class="buttons"><button id="brew">製作奶茶 · 1 茶葉</button><button id="sell">售賣奶茶 · +8 金幣</button><button id="restock">補貨 · -10 金幣</button><button id="upgrade">升級店鋪</button><button id="portal">進入／離開</button><button id="next">下一天</button></div></section><section><h2>任務及獎勵</h2><div id="quest"></div><div class="buttons"><button id="claimSales">領取銷售獎勵</button><button id="claimUpgrade">領取升級獎勵</button></div></section><p id="msg" role="status"></p><div class="buttons util"><button id="save">儲存進度</button><button id="load">讀取進度</button></div><footer>離線功能原型 · 程序繪製占位美術 · 非 Cocos 引擎實際運行畫面</footer></main><script>const mods={"./core":function(module,exports,require){
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.demoConfig = exports.Saves = exports.Game = exports.Events = void 0;
+exports.validateConfig = validateConfig;
+exports.validateState = validateState;
+exports.migrate = migrate;
+const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+const key = (k) => /^[a-z][a-z0-9_-]{0,63}$/.test(k) && !['constructor', 'prototype', '__proto__'].includes(k);
+const nat = (n) => typeof n === 'number' && Number.isSafeInteger(n) && n >= 0;
+const copy = (x) => JSON.parse(JSON.stringify(x));
+function object(x) { return !!x && typeof x === 'object' && !Array.isArray(x); }
+function bag(x) { return object(x) && Object.entries(x).every(([k, v]) => key(k) && nat(v)); }
+function sum(a, b) { const n = a + b; if (!nat(n))
+    throw new Error('integer overflow'); return n; }
+function get(b, k) { return own(b, k) ? b[k] : 0; }
+function apply(b, cost, reward) {
+    if (!bag(cost) || !bag(reward))
+        throw new Error('invalid resources');
+    if (Object.entries(cost).some(([k, v]) => get(b, k) < v))
+        return false;
+    const next = { ...b };
+    for (const [k, v] of Object.entries(cost))
+        next[k] = get(next, k) - v;
+    for (const [k, v] of Object.entries(reward))
+        next[k] = sum(get(next, k), v);
+    Object.assign(b, next);
+    return true;
+}
+class Events {
+    constructor() {
+        this.listeners = new Set();
+    }
+    subscribe(fn) { this.listeners.add(fn); return () => { this.listeners.delete(fn); }; }
+    publish(e) { for (const fn of [...this.listeners]) {
+        try {
+            fn({ ...e });
+        }
+        catch { /* Observer errors cannot undo committed state. */ }
+    } }
+}
+exports.Events = Events;
+function validateConfig(c) {
+    if (!object(c) || !bag(c.initial) || !object(c.recipes) || !object(c.buildings) || !object(c.quests))
+        throw new Error('invalid config');
+    for (const [k, r] of Object.entries(c.recipes))
+        if (!key(k) || !object(r) || !bag(r.cost) || !bag(r.reward))
+            throw new Error('invalid recipe');
+    for (const [k, levels] of Object.entries(c.buildings))
+        if (!key(k) || !Array.isArray(levels) || !levels.length || !levels.every(bag))
+            throw new Error('invalid building');
+    for (const [k, q] of Object.entries(c.quests))
+        if (!key(k) || !object(q) || typeof q.event !== 'string' || !q.event || (q.id !== undefined && (typeof q.id !== 'string' || !key(q.id))) || !nat(q.target) || q.target === 0 || !bag(q.reward))
+            throw new Error('invalid quest');
+}
+function validateState(s, c) {
+    if (!object(s) || s.version !== 1 || !nat(s.day) || s.day < 1 || !bag(s.bag) || !bag(s.buildings) || !bag(s.progress) || !Array.isArray(s.claimed) || typeof s.scene !== 'string' || !key(s.scene) || !object(s.position) || !nat(s.position.x) || !nat(s.position.y))
+        throw new Error('invalid save');
+    for (const [k, v] of Object.entries(s.buildings))
+        if (!own(c.buildings, k) || v > c.buildings[k].length)
+            throw new Error('invalid building level');
+    for (const [k, v] of Object.entries(s.progress))
+        if (!own(c.quests, k) || v > c.quests[k].target)
+            throw new Error('invalid quest progress');
+    if (new Set(s.claimed).size !== s.claimed.length || s.claimed.some(k => typeof k !== 'string' || !own(c.quests, k) || get(s.progress, k) < c.quests[k].target))
+        throw new Error('invalid claimed quests');
+}
+class Game {
+    constructor(config, saved) {
+        this.events = new Events();
+        validateConfig(config);
+        this.config = copy(config);
+        if (saved !== undefined) {
+            validateState(saved, this.config);
+            this.s = copy(saved);
+        }
+        else
+            this.s = { version: 1, day: 1, bag: copy(config.initial), buildings: {}, progress: {}, claimed: [], scene: 'town', position: { x: 0, y: 0 } };
+    }
+    snapshot() { return copy(this.s); }
+    commit(next, e) {
+        var _a;
+        for (const [id, q] of Object.entries(this.config.quests))
+            if (q.event === e.type && (q.id === undefined || q.id === e.id)) {
+                const old = get(next.progress, id);
+                next.progress[id] = old + Math.min(q.target - old, (_a = e.amount) !== null && _a !== void 0 ? _a : 1);
+            }
+        this.s = next;
+        this.events.publish(e);
+    }
+    trade(cost, reward) { const n = this.snapshot(); if (!apply(n.bag, cost, reward))
+        return false; this.commit(n, { type: 'trade' }); return true; }
+    craft(id) { if (!own(this.config.recipes, id))
+        return false; const r = this.config.recipes[id], n = this.snapshot(); if (!apply(n.bag, r.cost, r.reward))
+        return false; this.commit(n, { type: 'craft', id }); return true; }
+    upgrade(id) { if (!own(this.config.buildings, id))
+        return false; const n = this.snapshot(), level = get(n.buildings, id), cost = this.config.buildings[id][level]; if (!cost || !apply(n.bag, cost, {}))
+        return false; n.buildings[id] = level + 1; this.commit(n, { type: 'upgrade', id }); return true; }
+    claim(id) { if (!own(this.config.quests, id))
+        return false; const q = this.config.quests[id], n = this.snapshot(); if (n.claimed.includes(id) || get(n.progress, id) < q.target)
+        return false; apply(n.bag, {}, q.reward); n.claimed.push(id); this.commit(n, { type: 'claim', id }); return true; }
+    advanceDay() { const n = this.snapshot(); n.day = sum(n.day, 1); this.commit(n, { type: 'day' }); }
+    move(position) { if (!nat(position.x) || !nat(position.y))
+        throw new Error('invalid position'); const n = this.snapshot(); n.position = { ...position }; this.commit(n, { type: 'move' }); }
+    enter(scene, position) { if (!key(scene) || !nat(position.x) || !nat(position.y))
+        throw new Error('invalid scene'); const n = this.snapshot(); n.scene = scene; n.position = { ...position }; this.commit(n, { type: 'scene' }); }
+}
+exports.Game = Game;
+/** One-key save; failed writes propagate. Never silently reset corrupt/unknown versions. */
+class Saves {
+    constructor(storage, keyName = 'pgm.save') {
+        this.storage = storage;
+        this.keyName = keyName;
+    }
+    write(game) { this.storage.setItem(this.keyName, JSON.stringify(game.snapshot())); }
+    read(config) { const raw = this.storage.getItem(this.keyName); if (raw === null)
+        return null; const parsed = JSON.parse(raw); return new Game(config, migrate(parsed)); }
+}
+exports.Saves = Saves;
+/** Explicit migration for documented V0 format only; reject unknown versions. */
+function migrate(s) {
+    if (!object(s))
+        throw new Error('invalid save');
+    if (s.version === 1)
+        return s;
+    if (s.version === 0) {
+        return { version: 1, day: s.day, bag: s.bag, buildings: s.buildings, progress: s.progress, claimed: s.claimed, scene: 'town', position: { x: 0, y: 0 } };
+    }
+    throw new Error('unsupported save version');
+}
+exports.demoConfig = { initial: { coin: 100, tea: 8 }, recipes: { brew: { cost: { tea: 1 }, reward: { drink: 1 } }, sell: { cost: { drink: 1 }, reward: { coin: 8 } }, restock: { cost: { coin: 10 }, reward: { tea: 5 } } }, buildings: { shop: [{ coin: 40 }, { coin: 80 }] }, quests: { first_sales: { event: 'craft', id: 'sell', target: 3, reward: { coin: 15 } }, first_upgrade: { event: 'upgrade', target: 1, reward: { coin: 10 } } } };
+
+},
+"./world":function(module,exports,require){
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.Pool = exports.NPC = exports.World = void 0;
+exports.validateGrid = validateGrid;
+exports.walkable = walkable;
+exports.pathfind = pathfind;
+exports.clampCamera = clampCamera;
+exports.visibleChunks = visibleChunks;
+const equal = (a, b) => a.x === b.x && a.y === b.y;
+function validateGrid(g) { if (!Array.isArray(g) || !g.length || !Array.isArray(g[0]) || !g[0].length || g.some(r => !Array.isArray(r) || r.length !== g[0].length || r.some(v => v !== 0 && v !== 1)))
+    throw new Error('invalid collision grid'); }
+function walkable(g, p) { return Number.isInteger(p.x) && Number.isInteger(p.y) && p.y >= 0 && p.y < g.length && p.x >= 0 && p.x < g[0].length && g[p.y][p.x] === 0; }
+/** Four-neighbor A*, Manhattan distance, binary heap. Path includes endpoints. */
+function pathfind(g, a, b) {
+    var _a;
+    validateGrid(g);
+    if (!walkable(g, a) || !walkable(g, b))
+        return null;
+    const w = g[0].length, start = a.y * w + a.x, end = b.y * w + b.x, key = (p) => p.y * w + p.x, point = (i) => ({ x: i % w, y: Math.floor(i / w) }), h = (i) => { const p = point(i); return Math.abs(p.x - b.x) + Math.abs(p.y - b.y); };
+    const heap = [];
+    const push = (v) => { let i = heap.push(v) - 1; while (i > 0) {
+        const p = (i - 1) >> 1;
+        if (heap[p].f <= v.f)
+            break;
+        heap[i] = heap[p];
+        i = p;
+    } heap[i] = v; };
+    const pop = () => { const root = heap[0], last = heap.pop(); if (heap.length) {
+        let i = 0;
+        while (i * 2 + 1 < heap.length) {
+            let c = i * 2 + 1;
+            if (c + 1 < heap.length && heap[c + 1].f < heap[c].f)
+                c++;
+            if (heap[c].f >= last.f)
+                break;
+            heap[i] = heap[c];
+            i = c;
+        }
+        heap[i] = last;
+    } return root; };
+    const dist = new Map([[start, 0]]), prev = new Map();
+    push({ i: start, g: 0, f: h(start) });
+    while (heap.length) {
+        const cur = pop();
+        if (cur.g !== dist.get(cur.i))
+            continue;
+        if (cur.i === end) {
+            const out = [b];
+            let k = end;
+            while (k !== start) {
+                k = prev.get(k);
+                out.push(point(k));
+            }
+            return out.reverse();
+        }
+        const p = point(cur.i);
+        for (const [dx, dy] of [[0, -1], [1, 0], [0, 1], [-1, 0]]) {
+            const n = { x: p.x + dx, y: p.y + dy };
+            if (!walkable(g, n))
+                continue;
+            const k = key(n), cost = cur.g + 1;
+            if (cost < ((_a = dist.get(k)) !== null && _a !== void 0 ? _a : Infinity)) {
+                dist.set(k, cost);
+                prev.set(k, cur.i);
+                push({ i: k, g: cost, f: cost + h(k) });
+            }
+        }
+    }
+    return null;
+}
+class World {
+    constructor(game, scenes) {
+        this.game = game;
+        this.route = [];
+        this.scenes = JSON.parse(JSON.stringify(scenes));
+        for (const [id, s] of Object.entries(this.scenes)) {
+            validateGrid(s.collision);
+            for (const p of s.portals) {
+                const target = this.scenes[p.scene];
+                if (!Object.prototype.hasOwnProperty.call(this.scenes, p.scene) || !walkable(s.collision, p.from) || !walkable(target.collision, p.to))
+                    throw new Error('invalid portal: ' + id);
+            }
+        }
+        const s = game.snapshot();
+        this.current = s.scene;
+        this.expected = s.position;
+        if (!Object.prototype.hasOwnProperty.call(this.scenes, s.scene) || !walkable(this.scenes[s.scene].collision, s.position))
+            throw new Error('invalid player spawn');
+    }
+    go(to) { const s = this.game.snapshot(); this.current = s.scene; this.expected = s.position; const p = pathfind(this.scenes[s.scene].collision, s.position, to); this.route = p ? p.slice(1) : []; return p !== null; }
+    step() { const s = this.game.snapshot(); if (s.scene !== this.current || !equal(s.position, this.expected)) {
+        this.route = [];
+        this.current = s.scene;
+        this.expected = s.position;
+        return false;
+    } const n = this.route.shift(); if (!n)
+        return false; if (!walkable(this.scenes[s.scene].collision, n) || Math.abs(n.x - s.position.x) + Math.abs(n.y - s.position.y) !== 1) {
+        this.route = [];
+        return false;
+    } this.expected = n; this.game.move(n); return true; }
+    portal() { const s = this.game.snapshot(), p = this.scenes[s.scene].portals.find(p => equal(p.from, s.position)); if (!p)
+        return false; this.route = []; this.game.enter(p.scene, p.to); this.current = p.scene; this.expected = p.to; return true; }
+}
+exports.World = World;
+/** NPC follows schedule based on logical minute; step once per simulation tick. */
+class NPC {
+    constructor(grid, start, stops) {
+        this.grid = grid;
+        validateGrid(grid);
+        if (!walkable(grid, start) || !stops.length || stops.some(s => !Number.isInteger(s.at) || s.at < 0 || s.at >= 1440 || !walkable(grid, s.position)) || new Set(stops.map(s => s.at)).size !== stops.length)
+            throw new Error('invalid NPC schedule');
+        this.pos = { ...start };
+        this.stops = stops.map(s => ({ at: s.at, position: { ...s.position } })).sort((a, b) => a.at - b.at);
+    }
+    get position() { return { ...this.pos }; }
+    tick(minute) { var _a; if (!Number.isInteger(minute) || minute < 0 || minute >= 1440)
+        throw new Error('invalid minute'); const stop = (_a = this.stops.filter(s => s.at <= minute).pop()) !== null && _a !== void 0 ? _a : this.stops[this.stops.length - 1]; const path = pathfind(this.grid, this.pos, stop.position); if (path && path.length > 1)
+        this.pos = path[1]; return this.position; }
+}
+exports.NPC = NPC;
+/** Coordinates in tile units, y down. Clamp viewport center, handle viewport larger than map. */
+function clampCamera(center, map, view) { if (![center.x, center.y, map.x, map.y, view.x, view.y].every(Number.isFinite) || map.x <= 0 || map.y <= 0 || view.x <= 0 || view.y <= 0)
+    throw new Error('invalid camera'); const axis = (c, m, v) => v >= m ? m / 2 : Math.min(m - v / 2, Math.max(v / 2, c)); return { x: axis(center.x, map.x, view.x), y: axis(center.y, map.y, view.y) }; }
+function visibleChunks(center, view, map, chunk, margin = 1) { if (!Number.isInteger(chunk) || chunk < 1 || !Number.isInteger(margin) || margin < 0)
+    throw new Error('invalid chunks'); center = clampCamera(center, map, view); const out = []; for (let y = Math.max(0, Math.floor((center.y - view.y / 2) / chunk) - margin); y <= Math.min(Math.ceil(map.y / chunk) - 1, Math.ceil((center.y + view.y / 2) / chunk) - 1 + margin); y++)
+    for (let x = Math.max(0, Math.floor((center.x - view.x / 2) / chunk) - margin); x <= Math.min(Math.ceil(map.x / chunk) - 1, Math.ceil((center.x + view.x / 2) / chunk) - 1 + margin); x++)
+        out.push(`${x},${y}`); return out; }
+class Pool {
+    constructor(create, reset, dispose, max = 32) {
+        this.create = create;
+        this.reset = reset;
+        this.dispose = dispose;
+        this.max = max;
+        this.free = [];
+        this.active = new Set();
+        if (!Number.isInteger(max) || max < 0)
+            throw new Error('invalid pool capacity');
+    }
+    acquire() { const v = this.free.length ? this.free.pop() : this.create(); this.active.add(v); return v; }
+    release(v) { if (!this.active.has(v))
+        return false; this.active.delete(v); try {
+        this.reset(v);
+    }
+    catch (e) {
+        this.dispose(v);
+        throw e;
+    } if (this.free.length < this.max)
+        this.free.push(v);
+    else
+        this.dispose(v); return true; }
+    clear() { for (const v of this.free)
+        this.dispose(v); this.free = []; }
+}
+exports.Pool = Pool;
+
+}},cache={};function require(n){if(!cache[n]){const m={exports:{}};cache[n]=m;mods[n](m,m.exports,require);}return cache[n].exports;}
+const {Game,Saves,demoConfig}=require('./core'),{World,NPC}=require('./world');
+const el=id=>document.getElementById(id), canvas=el('map'),ctx=canvas.getContext('2d');
+const town=Array.from({length:12},(_,y)=>Array.from({length:20},(_,x)=>((x>=6&&x<=11&&y>=2&&y<=5)||(x>=14&&x<=16&&y>=7&&y<=9))?1:0));
+const shop=Array.from({length:12},(_,y)=>Array.from({length:20},(_,x)=>((y===2&&x>=3&&x<=16)||(x===15&&y>=5&&y<=8))?1:0));
+const scenes={town:{collision:town,portals:[{from:{x:9,y:6},scene:'shop',to:{x:9,y:10}}]},shop:{collision:shop,portals:[{from:{x:9,y:10},scene:'town',to:{x:9,y:6}}]}};
+let game=new Game(demoConfig),world=new World(game,scenes),npc=new NPC(town,{x:2,y:8},[{at:0,position:{x:13,y:6}},{at:720,position:{x:2,y:8}}]),minute=0;
+const save=new Saves({getItem:k=>localStorage.getItem(k),setItem:(k,v)=>localStorage.setItem(k,v)},'pgm-v4-demo');
+function draw(){const s=game.snapshot(),g=scenes[s.scene].collision;for(let y=0;y<12;y++)for(let x=0;x<20;x++){ctx.fillStyle=g[y][x]?'#536355':s.scene==='shop'?(x+y)%2?'#c4a67a':'#b99a6d':y===6||x===3?'#a5a097':(x+y)%2?'#7d9f65':'#82a66b';ctx.fillRect(x*16,y*16,16,16);if(g[y][x]){ctx.fillStyle=s.scene==='shop'?'#98684b':'#b46c4d';ctx.fillRect(x*16+1,y*16+1,14,11);ctx.fillStyle='#6e5046';ctx.fillRect(x*16+1,y*16+11,14,4);}}for(const p of scenes[s.scene].portals){ctx.fillStyle='#f2d16d';ctx.fillRect(p.from.x*16+3,p.from.y*16+3,10,10);}const person=(p,c)=>{ctx.fillStyle='#343f32';ctx.fillRect(p.x*16+4,p.y*16+13,8,2);ctx.fillStyle=c;ctx.fillRect(p.x*16+4,p.y*16+6,8,7);ctx.fillStyle='#ebbd91';ctx.fillRect(p.x*16+5,p.y*16+2,6,6);};if(s.scene==='town')person(npc.position,'#9475aa');person(s.position,'#4e7bb4');}
+function render(){const s=game.snapshot(),b=s.bag,l=s.buildings.shop||0;el('day').textContent='第 '+s.day+' 天';el('stats').innerHTML=[['金幣',b.coin||0],['茶葉',b.tea||0],['奶茶',b.drink||0]].map(([k,v])=>`<div class="stat"><small>${k}</small><strong>${v}</strong></div>`).join('');el('upgrade').textContent=l>=2?'店鋪已滿級':`店鋪 Lv.${l} → ${l+1} · -${[40,80][l]}`;el('upgrade').disabled=l>=2;el('quest').textContent=`售賣 3 杯：${s.progress.first_sales||0}/3 ${s.claimed.includes('first_sales')?'（已領取）':''} ｜ 升級店鋪：${s.progress.first_upgrade||0}/1 ${s.claimed.includes('first_upgrade')?'（已領取）':''}`;el('claimSales').disabled=(s.progress.first_sales||0)<3||s.claimed.includes('first_sales');el('claimUpgrade').disabled=(s.progress.first_upgrade||0)<1||s.claimed.includes('first_upgrade');draw();}
+function act(fn){try{const v=fn();el('msg').textContent=v===false?'未完成：資源不足、任務未達成或不在傳送門。':'操作成功';}catch(e){el('msg').textContent='操作失敗：'+e.message;}render();}
+for(const id of ['brew','sell','restock'])el(id).onclick=()=>act(()=>game.craft(id));el('upgrade').onclick=()=>act(()=>game.upgrade('shop'));el('next').onclick=()=>act(()=>game.advanceDay());el('portal').onclick=()=>act(()=>world.portal());el('claimSales').onclick=()=>act(()=>game.claim('first_sales'));el('claimUpgrade').onclick=()=>act(()=>game.claim('first_upgrade'));el('save').onclick=()=>act(()=>save.write(game));el('load').onclick=()=>act(()=>{const next=save.read(demoConfig);if(!next)return false;const nw=new World(next,scenes);game=next;world=nw;return true;});canvas.onclick=e=>{const r=canvas.getBoundingClientRect();act(()=>world.go({x:Math.floor((e.clientX-r.left)/r.width*20),y:Math.floor((e.clientY-r.top)/r.height*12)}));};setInterval(()=>{world.step();minute=(minute+10)%1440;npc.tick(minute);draw();},160);render();
+</script></html>

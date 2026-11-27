@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "ready": false,
+  "checks": [
+    {
+      "id": "unit_tests",
+      "required": true,
+      "reported_status": "not_run",
+      "evidence": null,
+      "evidence_sha256": null,
+      "effective_status": "not_run"
+    },
+    {
+      "id": "asset_qa",
+      "required": true,
+      "reported_status": "not_run",
+      "evidence": null,
+      "evidence_sha256": null,
+      "effective_status": "not_run"
+    },
+    {
+      "id": "engine_build",
+      "required": true,
+      "reported_status": "not_run",
+      "evidence": null,
+      "evidence_sha256": null,
+      "effective_status": "not_run"
+    },
+    {
+      "id": "device_playtest",
+      "required": true,
+      "reported_status": "not_run",
+      "evidence": null,
+      "evidence_sha256": null,
+      "effective_status": "not_run"
+    },
+    {
+      "id": "platform_review",
+      "required": true,
+      "reported_status": "not_run",
+      "evidence": null,
+      "evidence_sha256": null,
+      "effective_status": "not_run"
+    },
+    {
+      "id": "licenses",
+      "required": true,
+      "reported_status": "not_run",
+      "evidence": null,
+      "evidence_sha256": null,
+      "effective_status": "not_run"
+    }
+  ],
+  "limitations": [
+    "evidence presence/hash only; reported status is not independently verified",
+    "no build, upload, engine or platform SDK executed"
+  ]
+}

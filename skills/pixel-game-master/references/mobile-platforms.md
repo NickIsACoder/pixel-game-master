@@ -1,0 +1,2 @@
+# Mobile platforms
+Identify target platform, current SDK and Cocos version. Check official current requirements before setting package size, subpackage, privacy, ads, payment or login constraints. Separate platform adapters from core gameplay. Test touch input, safe areas, background/foreground lifecycle, offline behavior, audio unlock and local save. Avoid assuming WeChat, Douyin and TapTap use identical APIs. Measure initial download and performance on low-end devices. Report untested platform features rather than inventing compatibility.
